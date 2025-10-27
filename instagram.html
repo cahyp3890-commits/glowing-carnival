@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Clone</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 935px;
+            margin: 0 auto;
+            padding-top: 84px;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-bottom: 1px solid #dbdbdb;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            font-family: 'Grand Hotel', cursive;
+            font-size: 32px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 400;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 268px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 8px 16px 8px 36px;
+            background-color: #efefef;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .search-bar input:focus {
+            background-color: white;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 22px;
+            font-size: 24px;
+        }
+
+        .header-icons i {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .header-icons i:hover {
+            transform: scale(1.1);
+            opacity: 0.7;
+        }
+
+        .header-icons i:active {
+            transform: scale(0.95);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 28px;
+            padding: 0 20px;
+        }
+
+        .feed-container {
+            flex: 1;
+            max-width: 614px;
+        }
+
+        /* Stories */
+        .stories {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 16px 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .stories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story {
+            display: inline-block;
+            text-align: center;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .story:hover {
+            transform: scale(1.05);
+        }
+
+        .story-avatar {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            padding: 2px;
+            margin-bottom: 6px;
+            position: relative;
+        }
+
+        .story-avatar::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: white;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .story-avatar img {
+            width: calc(100% - 4px);
+            height: calc(100% - 4px);
+            border-radius: 50%;
+            object-fit: cover;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            z-index: 2;
+        }
+
+        .story-username {
+            font-size: 12px;
+            color: #262626;
+            max-width: 66px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Post */
+        .post {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            transition: box-shadow 0.2s;
+        }
+
+        .post:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+        }
+
+        .post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .post-avatar:hover {
+            border-color: #dbdbdb;
+        }
+
+        .post-username {
+            font-weight: 600;
+            font-size: 14px;
+            color: #262626;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .post-username:hover {
+            color: #8e8e8e;
+        }
+
+        .post-options {
+            cursor: pointer;
+            font-size: 16px;
+            padding: 8px;
+            transition: transform 0.2s;
+        }
+
+        .post-options:hover {
+            transform: scale(1.1);
+        }
+
+        .post-image-container {
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .post-image {
+            width: 100%;
+            display: block;
+            user-select: none;
+        }
+
+        .like-animation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 100px;
+            color: white;
+            pointer-events: none;
+            animation: likeAnimation 0.8s ease;
+            opacity: 0;
+        }
+
+        @keyframes likeAnimation {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            15% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.9;
+            }
+            30% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .post-actions {
+            padding: 12px 16px;
+            display: flex;
+            gap: 16px;
+            font-size: 26px;
+        }
+
+        .post-actions i {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .post-actions i:hover {
+            transform: scale(1.1);
+        }
+
+        .post-actions i:active {
+            transform: scale(0.9);
+        }
+
+        .post-actions .fa-bookmark {
+            margin-left: auto;
+        }
+
+        .post-actions .fa-heart {
+            animation: heartBeat 0.3s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .post-likes {
+            padding: 0 16px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .post-likes:hover {
+            opacity: 0.7;
+        }
+
+        .post-caption {
+            padding: 0 16px;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 18px;
+        }
+
+        .post-caption .username {
+            font-weight: 600;
+            margin-right: 6px;
+            cursor: pointer;
+        }
+
+        .post-caption .username:hover {
+            opacity: 0.7;
+        }
+
+        .post-comments {
+            padding: 0 16px;
+            font-size: 14px;
+            color: #8e8e8e;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .post-comments:hover {
+            color: #262626;
+        }
+
+        .post-time {
+            padding: 0 16px 16px;
+            font-size: 10px;
+            color: #8e8e8e;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+
+        .post-add-comment {
+            border-top: 1px solid #efefef;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .post-add-comment .emoji-btn {
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .post-add-comment .emoji-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .post-add-comment input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .post-add-comment input::placeholder {
+            color: #8e8e8e;
+        }
+
+        .post-add-comment button {
+            background: none;
+            border: none;
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .post-add-comment button:hover {
+            color: #00376b;
+        }
+
+        .post-add-comment button:disabled {
+            color: #b3dffc;
+            cursor: default;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 319px;
+            position: sticky;
+            top: 84px;
+            height: fit-content;
+        }
+
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .sidebar-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .sidebar-avatar:hover {
+            border-color: #dbdbdb;
+        }
+
+        .sidebar-info {
+            flex: 1;
+        }
+
+        .sidebar-username {
+            font-weight: 600;
+            font-size: 14px;
+            color: #262626;
+            cursor: pointer;
+        }
+
+        .sidebar-username:hover {
+            opacity: 0.7;
+        }
+
+        .sidebar-name {
+            font-size: 14px;
+            color: #8e8e8e;
+            margin-top: 2px;
+        }
+
+        .switch-btn {
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .switch-btn:hover {
+            color: #00376b;
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            margin-top: 24px;
+        }
+
+        .suggestions-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #8e8e8e;
+        }
+
+        .suggestions-see-all {
+            font-size: 12px;
+            font-weight: 600;
+            color: #262626;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .suggestions-see-all:hover {
+            color: #8e8e8e;
+        }
+
+        .suggestion {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .suggestion-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .suggestion-avatar:hover {
+            opacity: 0.7;
+        }
+
+        .suggestion-info {
+            flex: 1;
+        }
+
+        .suggestion-username {
+            font-weight: 600;
+            font-size: 14px;
+            color: #262626;
+            cursor: pointer;
+        }
+
+        .suggestion-username:hover {
+            opacity: 0.7;
+        }
+
+        .suggestion-relation {
+            font-size: 12px;
+            color: #8e8e8e;
+            margin-top: 2px;
+        }
+
+        .suggestion-follow {
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .suggestion-follow:hover {
+            color: #00376b;
+        }
+
+        .footer {
+            margin-top: 32px;
+            font-size: 11px;
+            color: #c7c7c7;
+            line-height: 16px;
+        }
+
+        .footer a {
+            color: #c7c7c7;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Bottom Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-top: 1px solid #dbdbdb;
+            padding: 8px 0;
+            z-index: 100;
+        }
+
+        .mobile-nav-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mobile-nav i {
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.2s;
+        }
+
+        .mobile-nav i:active {
+            transform: scale(0.9);
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .feed-container {
+                max-width: 100%;
+            }
+
+            .search-bar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app {
+                padding-top: 60px;
+                padding-bottom: 60px;
+            }
+
+            .header-content {
+                padding: 8px 16px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .stories {
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+                margin-bottom: 8px;
+            }
+
+            .post {
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+                margin-bottom: 8px;
+            }
+
+            .mobile-nav {
+                display: block;
+            }
+
+            .main-content {
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-icons {
+                gap: 16px;
+                font-size: 22px;
+            }
+
+            .post-actions {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // 게시물 데이터
+        const postsData = [
+            {
+                id: 1,
+                username: "여행러버",
+                avatar: "Images/woman.png",
+                image: "Images/img01.png",
+                likes: 1234,
+                caption: "아름다운 풍경을 담았어요 ✨",
+                comments: 45,
+                time: "2시간 전"
+            },
+            {
+                id: 2,
+                username: "포토그래퍼김",
+                avatar: "Images/man.png",
+                image: "Images/img02.jpg",
+                likes: 856,
+                caption: "오늘의 일몰 🌅",
+                comments: 32,
+                time: "3시간 전"
+            },
+            {
+                id: 3,
+                username: "일상스타그램",
+                avatar: "Images/woman.png",
+                image: "Images/img03.jpg",
+                likes: 2341,
+                caption: "행복한 하루 보내세요! 😊",
+                comments: 89,
+                time: "5시간 전"
+            },
+            {
+                id: 4,
+                username: "자연사랑",
+                avatar: "Images/man.png",
+                image: "Images/img04.png",
+                likes: 567,
+                caption: "자연 속에서의 힐링 🌿",
+                comments: 23,
+                time: "6시간 전"
+            },
+            {
+                id: 5,
+                username: "감성사진관",
+                avatar: "Images/woman.png",
+                image: "Images/img05.jpg",
+                likes: 1892,
+                caption: "순간을 담다 📸",
+                comments: 67,
+                time: "8시간 전"
+            },
+            {
+                id: 6,
+                username: "여행가이드",
+                avatar: "Images/man.png",
+                image: "Images/img06.jpg",
+                likes: 3421,
+                caption: "꼭 가봐야 할 여행지 추천!",
+                comments: 156,
+                time: "10시간 전"
+            },
+            {
+                id: 7,
+                username: "도시탐험가",
+                avatar: "Images/woman.png",
+                image: "Images/img07.jpg",
+                likes: 678,
+                caption: "도심 속 숨은 명소 🏙️",
+                comments: 34,
+                time: "12시간 전"
+            },
+            {
+                id: 8,
+                username: "추억수집가",
+                avatar: "Images/man.png",
+                image: "Images/img08.jpg",
+                likes: 1456,
+                caption: "잊지 못할 순간들 💫",
+                comments: 78,
+                time: "14시간 전"
+            },
+            {
+                id: 9,
+                username: "감성캠핑",
+                avatar: "Images/woman.png",
+                image: "Images/img09.jpg",
+                likes: 2134,
+                caption: "캠핑의 즐거움 ⛺",
+                comments: 92,
+                time: "16시간 전"
+            },
+            {
+                id: 10,
+                username: "풍경사진가",
+                avatar: "Images/man.png",
+                image: "Images/img10.jpg",
+                likes: 987,
+                caption: "자연이 주는 선물 🎁",
+                comments: 45,
+                time: "18시간 전"
+            }
+        ];
+
+        // 스토리 데이터
+        const storiesData = [
+            { id: 1, username: "내스토리", avatar: "Images/man.png" },
+            { id: 2, username: "여행러버", avatar: "Images/woman.png" },
+            { id: 3, username: "포토그래퍼김", avatar: "Images/man.png" },
+            { id: 4, username: "일상스타그램", avatar: "Images/woman.png" },
+            { id: 5, username: "자연사랑", avatar: "Images/man.png" },
+            { id: 6, username: "감성사진관", avatar: "Images/woman.png" },
+            { id: 7, username: "여행가이드", avatar: "Images/man.png" },
+            { id: 8, username: "도시탐험가", avatar: "Images/woman.png" }
+        ];
+
+        // 추천 사용자 데이터
+        const suggestionsData = [
+            { id: 1, username: "새로운친구1", avatar: "Images/woman.png", relation: "회원님을 위한 추천" },
+            { id: 2, username: "새로운친구2", avatar: "Images/man.png", relation: "인기" },
+            { id: 3, username: "새로운친구3", avatar: "Images/woman.png", relation: "회원님을 위한 추천" },
+            { id: 4, username: "새로운친구4", avatar: "Images/man.png", relation: "인기" },
+            { id: 5, username: "새로운친구5", avatar: "Images/woman.png", relation: "회원님을 위한 추천" }
+        ];
+
+        // Header 컴포넌트
+        function Header() {
+            return (
+                <div className="header">
+                    <div className="header-content">
+                        <div className="logo">Instagram</div>
+                        <div className="search-bar">
+                            <i className="fas fa-search"></i>
+                            <input type="text" placeholder="검색" />
+                        </div>
+                        <div className="header-icons">
+                            <i className="fas fa-home"></i>
+                            <i className="far fa-paper-plane"></i>
+                            <i className="far fa-compass"></i>
+                            <i className="far fa-heart"></i>
+                            <i className="far fa-user-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Stories 컴포넌트
+        function Stories() {
+            return (
+                <div className="stories">
+                    {storiesData.map(story => (
+                        <div key={story.id} className="story">
+                            <div className="story-avatar">
+                                <img src={story.avatar} alt={story.username} />
+                            </div>
+                            <div className="story-username">{story.username}</div>
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        // Post 컴포넌트
+        function Post({ post }) {
+            const [liked, setLiked] = useState(false);
+            const [saved, setSaved] = useState(false);
+            const [likes, setLikes] = useState(post.likes);
+            const [showAnimation, setShowAnimation] = useState(false);
+            const [comment, setComment] = useState('');
+
+            const handleLike = () => {
+                if (!liked) {
+                    setLiked(true);
+                    setLikes(likes + 1);
+                } else {
+                    setLiked(false);
+                    setLikes(likes - 1);
+                }
+            };
+
+            const handleDoubleClick = () => {
+                if (!liked) {
+                    setLiked(true);
+                    setLikes(likes + 1);
+                    setShowAnimation(true);
+                    setTimeout(() => setShowAnimation(false), 800);
+                }
+            };
+
+            return (
+                <div className="post">
+                    <div className="post-header">
+                        <img src={post.avatar} alt={post.username} className="post-avatar" />
+                        <div className="post-username">{post.username}</div>
+                        <i className="fas fa-ellipsis-h post-options"></i>
+                    </div>
+                    
+                    <div className="post-image-container" onDoubleClick={handleDoubleClick}>
+                        <img src={post.image} alt="Post" className="post-image" />
+                        {showAnimation && (
+                            <i className="fas fa-heart like-animation"></i>
+                        )}
+                    </div>
+                    
+                    <div className="post-actions">
+                        <i 
+                            className={liked ? "fas fa-heart" : "far fa-heart"} 
+                            style={{color: liked ? '#ed4956' : '#262626'}}
+                            onClick={handleLike}
+                        ></i>
+                        <i className="far fa-comment"></i>
+                        <i className="far fa-paper-plane"></i>
+                        <i 
+                            className={saved ? "fas fa-bookmark" : "far fa-bookmark"}
+                            onClick={() => setSaved(!saved)}
+                        ></i>
+                    </div>
+                    
+                    <div className="post-likes">좋아요 {likes.toLocaleString()}개</div>
+                    
+                    <div className="post-caption">
+                        <span className="username">{post.username}</span>
+                        {post.caption}
+                    </div>
+                    
+                    <div className="post-comments">
+                        댓글 {post.comments}개 모두 보기
+                    </div>
+                    
+                    <div className="post-time">{post.time}</div>
+                    
+                    <div className="post-add-comment">
+                        <span className="emoji-btn">😊</span>
+                        <input 
+                            type="text" 
+                            placeholder="댓글 달기..." 
+                            value={comment}
+                            onChange={(e) => setComment(e.target.value)}
+                        />
+                        <button disabled={!comment.trim()}>게시</button>
+                    </div>
+                </div>
+            );
+        }
+
+        // Sidebar 컴포넌트
+        function Sidebar() {
+            return (
+                <div className="sidebar">
+                    <div className="sidebar-profile">
+                        <img src="Images/man.png" alt="Profile" className="sidebar-avatar" />
+                        <div className="sidebar-info">
+                            <div className="sidebar-username">my_username</div>
+                            <div className="sidebar-name">내 이름</div>
+                        </div>
+                        <div className="switch-btn">전환</div>
+                    </div>
+                    
+                    <div className="suggestions-header">
+                        <div className="suggestions-title">회원님을 위한 추천</div>
+                        <div className="suggestions-see-all">모두 보기</div>
+                    </div>
+                    
+                    {suggestionsData.map(user => (
+                        <div key={user.id} className="suggestion">
+                            <img src={user.avatar} alt={user.username} className="suggestion-avatar" />
+                            <div className="suggestion-info">
+                                <div className="suggestion-username">{user.username}</div>
+                                <div className="suggestion-relation">{user.relation}</div>
+                            </div>
+                            <div className="suggestion-follow">팔로우</div>
+                        </div>
+                    ))}
+                    
+                    <div className="footer">
+                        <p>소개 · 도움말 · 홍보 센터 · API · 채용 정보 · 개인정보처리방침 · 약관 · 위치 · 언어</p>
+                        <p style={{marginTop: '16px'}}>© 2025 INSTAGRAM CLONE</p>
+                    </div>
+                </div>
+            );
+        }
+
+        // Mobile Navigation 컴포넌트
+        function MobileNav() {
+            return (
+                <div className="mobile-nav">
+                    <div className="mobile-nav-content">
+                        <i className="fas fa-home"></i>
+                        <i className="fas fa-search"></i>
+                        <i className="far fa-plus-square"></i>
+                        <i className="far fa-heart"></i>
+                        <i className="far fa-user-circle"></i>
+                    </div>
+                </div>
+            );
+        }
+
+        // App 컴포넌트
+        function App() {
+            return (
+                <>
+                    <Header />
+                    <div className="app">
+                        <div className="main-content">
+                            <div className="feed-container">
+                                <Stories />
+                                {postsData.map(post => (
+                                    <Post key={post.id} post={post} />
+                                ))}
+                            </div>
+                            <Sidebar />
+                        </div>
+                    </div>
+                    <MobileNav />
+                </>
+            );
+        }
+
+        // 렌더링
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+

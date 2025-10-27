@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테크노바 - 혁신적인 IT 솔루션</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* 네비게이션 */
+        nav {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* 공통 섹션 스타일 */
+        section {
+            padding: 80px 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        /* 회사 소개 */
+        #about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* 서비스 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card.clickable:hover {
+            background: #f0f8ff;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* 팀 섹션 */
+        #team {
+            background: #f8f9fa;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            background: #3498db;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: #666;
+        }
+
+        /* 연락처 */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+
+        /* 게임 모달 */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-modal.active {
+            display: flex;
+        }
+
+        .game-content {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 850px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-game {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #e74c3c;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .close-game:hover {
+            background: #e74c3c;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .game-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .game-info-bar {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .game-score {
+            color: #e74c3c;
+        }
+
+        .game-lives {
+            color: #e74c3c;
+        }
+
+        .game-level {
+            color: #3498db;
+        }
+
+        #gameCanvas {
+            border: 3px solid #2c3e50;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            cursor: none;
+        }
+
+        .game-controls {
+            text-align: center;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .game-over-screen {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            z-index: 100;
+        }
+
+        .game-over-screen h2 {
+            color: #e74c3c;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .game-over-screen p {
+            font-size: 1.5rem;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .restart-btn, .start-game-btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .restart-btn:hover, .start-game-btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        .start-game-screen {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .start-game-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .start-game-screen ul {
+            text-align: left;
+            margin: 20px auto;
+            max-width: 400px;
+            line-height: 2;
+        }
+
+        /* 푸터 */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav>
+        <div class="container">
+            <div class="logo">테크노바</div>
+            <ul>
+                <li><a href="#home">홈</a></li>
+                <li><a href="#about">회사소개</a></li>
+                <li><a href="#services">서비스</a></li>
+                <li><a href="#team">팀</a></li>
+                <li><a href="#contact">연락처</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section id="home" class="hero">
+        <h1>혁신적인 IT 솔루션</h1>
+        <p>당신의 비즈니스를 위한 최고의 기술 파트너</p>
+        <a href="#contact" class="btn">문의하기</a>
+    </section>
+
+    <!-- 회사 소개 -->
+    <section id="about">
+        <div class="container">
+            <h2>회사 소개</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>테크노바는 2020년 설립된 IT 솔루션 전문 기업입니다. 우리는 최신 기술과 창의적인 아이디어로 고객의 비즈니스 성장을 돕습니다.</p>
+                    <p>클라우드, AI, 빅데이터 등 다양한 분야에서 전문성을 갖추고 있으며, 고객 맞춤형 솔루션을 제공합니다.</p>
+                    <p>우리의 목표는 기술을 통해 더 나은 세상을 만드는 것입니다.</p>
+                </div>
+                <div class="about-image">
+                    <img src="http://t2.gstatic.com/images?q=tbn:ANd9GcQjDb8LiVdtmaYwVciGSNl8WD4ua9kCJ4ilBTa1sEdVNeUGdE_n3idw-fETVP9KQg" alt="회사 이미지">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 -->
+    <section id="services">
+        <div class="container">
+            <h2>서비스</h2>
+            <div class="services-grid">
+                <div class="service-card clickable" id="webDevCard" onclick="openGame()">
+                    <div class="service-icon">💻</div>
+                    <h3>웹 개발</h3>
+                    <p>반응형 웹사이트와 웹 애플리케이션 개발 서비스를 제공합니다.</p>
+                    <p style="color: #3498db; font-size: 0.9rem; margin-top: 10px;">🎮 클릭해서 데모 게임을 플레이해보세요!</p>
+                </div>
+                <div class="service-card clickable" onclick="openAppleGame()">
+                    <div class="service-icon">📱</div>
+                    <h3>모바일 앱</h3>
+                    <p>iOS와 Android 네이티브 및 크로스 플랫폼 앱을 개발합니다.</p>
+                    <p style="color: #3498db; font-size: 0.9rem; margin-top: 10px;">🍎 클릭해서 사과 게임을 플레이해보세요!</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>클라우드</h3>
+                    <p>클라우드 인프라 구축 및 마이그레이션 서비스를 제공합니다.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI 솔루션</h3>
+                    <p>머신러닝과 인공지능 기반의 맞춤형 솔루션을 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 팀 -->
+    <section id="team">
+        <div class="container">
+            <h2>우리 팀</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo">👨</div>
+                    <h3>김철수</h3>
+                    <p>대표이사</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👩</div>
+                    <h3>이영희</h3>
+                    <p>기술이사</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👨</div>
+                    <h3>박민수</h3>
+                    <p>개발팀장</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👩</div>
+                    <h3>최지은</h3>
+                    <p>디자인팀장</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact">
+        <div class="container">
+            <h2>연락처</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>주소</strong><br>
+                            서울특별시 강남구 테헤란로 123
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong>전화</strong><br>
+                            02-1234-5678
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div>
+                            <strong>이메일</strong><br>
+                            contact@technova.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕐</span>
+                        <div>
+                            <strong>영업시간</strong><br>
+                            평일 09:00 - 18:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 사과 합 10 게임 모달 -->
+    <div class="game-modal" id="appleGameModal">
+        <div class="game-content" style="max-width: 98%; max-height: 95vh; padding: 10px;">
+            <button class="close-game" onclick="closeAppleGame()">×</button>
+            <iframe id="appleGameFrame" src="" style="width: 100%; height: 85vh; border: none; border-radius: 10px;"></iframe>
+        </div>
+    </div>
+
+    <!-- 게임 모달 -->
+    <div class="game-modal" id="gameModal">
+        <div class="game-content">
+            <button class="close-game" onclick="closeGame()">×</button>
+            
+            <div id="startScreen" class="start-game-screen">
+                <h2 class="game-title">🍎 사과 받기 게임</h2>
+                <ul>
+                    <li>🍎 떨어지는 사과를 바구니로 받으세요!</li>
+                    <li>🖱️ 마우스를 움직여 바구니를 조작합니다</li>
+                    <li>❤️ 생명은 3개! 사과를 놓치면 생명이 줄어듭니다</li>
+                    <li>⭐ 10점마다 레벨이 올라가고 속도가 빨라집니다</li>
+                    <li>🎯 최고 점수에 도전하세요!</li>
+                </ul>
+                <button class="start-game-btn" onclick="startAppleGame()">게임 시작</button>
+            </div>
+
+            <div id="gameArea" style="display: none;">
+                <h2 class="game-title">🍎 사과 받기 게임</h2>
+                <div class="game-info-bar">
+                    <div class="game-score">점수: <span id="score">0</span></div>
+                    <div class="game-level">레벨: <span id="level">1</span></div>
+                    <div class="game-lives">생명: <span id="lives">❤️❤️❤️</span></div>
+                </div>
+                
+                <canvas id="gameCanvas" width="700" height="500"></canvas>
+                
+                <div class="game-controls">
+                    <p>🖱️ 마우스를 움직여 바구니를 조작하세요</p>
+                </div>
+            </div>
+
+            <div class="game-over-screen" id="gameOver">
+                <h2>게임 오버! 😢</h2>
+                <p>최종 점수: <span id="finalScore">0</span></p>
+                <p>최종 레벨: <span id="finalLevel">1</span></p>
+                <button class="restart-btn" onclick="restartAppleGame()">다시 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer>
+        <p>&copy; 2025 테크노바. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 게임 관련 변수
+        let canvas, ctx;
+        let gameRunning = false;
+        let score = 0;
+        let lives = 3;
+        let level = 1;
+        let apples = [];
+        let basket = {
+            x: 0,
+            y: 0,
+            width: 100,
+            height: 60,
+            speed: 10
+        };
+        let mouseX = 0;
+
+        // 사과 합 10 게임 모달 열기
+        function openAppleGame() {
+            const modal = document.getElementById('appleGameModal');
+            const iframe = document.getElementById('appleGameFrame');
+            iframe.src = 'apple_game.html';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 사과 합 10 게임 모달 닫기
+        function closeAppleGame() {
+            const modal = document.getElementById('appleGameModal');
+            const iframe = document.getElementById('appleGameFrame');
+            modal.classList.remove('active');
+            iframe.src = ''; // 게임 리셋
+            document.body.style.overflow = 'auto';
+        }
+
+        // 게임 모달 열기
+        function openGame() {
+            document.getElementById('gameModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // 캔버스 초기화
+            canvas = document.getElementById('gameCanvas');
+            ctx = canvas.getContext('2d');
+            basket.x = canvas.width / 2 - 50;
+            basket.y = canvas.height - 80;
+            mouseX = canvas.width / 2;
+        }
+
+        // 게임 모달 닫기
+        function closeGame() {
+            document.getElementById('gameModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            gameRunning = false;
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('gameArea').style.display = 'none';
+            document.getElementById('gameOver').style.display = 'none';
+        }
+
+        // 마우스 이벤트
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameCanvas = document.getElementById('gameCanvas');
+            if (gameCanvas) {
+                gameCanvas.addEventListener('mousemove', (e) => {
+                    const rect = gameCanvas.getBoundingClientRect();
+                    mouseX = e.clientX - rect.left;
+                });
+            }
+        });
+
+        // 게임 시작
+        function startAppleGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'block';
+            gameRunning = true;
+            score = 0;
+            lives = 3;
+            level = 1;
+            apples = [];
+            updateDisplay();
+            gameLoop();
+        }
+
+        // 게임 재시작
+        function restartAppleGame() {
+            document.getElementById('gameOver').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('gameArea').style.display = 'none';
+        }
+
+        // 사과 클래스
+        class Apple {
+            constructor() {
+                this.x = Math.random() * (canvas.width - 40) + 20;
+                this.y = -30;
+                this.radius = 20;
+                this.speed = 2 + (level * 0.5);
+                this.caught = false;
+            }
+
+            draw() {
+                // 사과 그리기
+                ctx.fillStyle = '#e74c3c';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 사과 하이라이트
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x - 5, this.y - 5, 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 사과 꼭지
+                ctx.strokeStyle = '#8b4513';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y - this.radius);
+                ctx.lineTo(this.x + 3, this.y - this.radius - 8);
+                ctx.stroke();
+
+                // 잎사귀
+                ctx.fillStyle = '#27ae60';
+                ctx.beginPath();
+                ctx.ellipse(this.x + 5, this.y - this.radius - 5, 8, 5, Math.PI / 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            update() {
+                this.y += this.speed;
+            }
+
+            isOffScreen() {
+                return this.y > canvas.height + this.radius;
+            }
+
+            checkCollision(basket) {
+                return (
+                    this.x > basket.x &&
+                    this.x < basket.x + basket.width &&
+                    this.y + this.radius > basket.y &&
+                    this.y < basket.y + basket.height
+                );
+            }
+        }
+
+        // 바구니 그리기
+        function drawBasket() {
+            // 바구니 몸체
+            ctx.fillStyle = '#8b4513';
+            ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+
+            // 바구니 테두리
+            ctx.strokeStyle = '#654321';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(basket.x, basket.y, basket.width, basket.height);
+
+            // 바구니 격자 무늬
+            ctx.strokeStyle = '#654321';
+            ctx.lineWidth = 2;
+            for (let i = 1; i < 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(basket.x + (basket.width / 5) * i, basket.y);
+                ctx.lineTo(basket.x + (basket.width / 5) * i, basket.y + basket.height);
+                ctx.stroke();
+            }
+
+            // 바구니 손잡이
+            ctx.strokeStyle = '#8b4513';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(basket.x + basket.width / 2, basket.y - 10, 20, Math.PI, 0);
+            ctx.stroke();
+        }
+
+        // 바구니 업데이트
+        function updateBasket() {
+            basket.x = mouseX - basket.width / 2;
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > canvas.width) basket.x = canvas.width - basket.width;
+        }
+
+        // 사과 생성
+        function spawnApple() {
+            if (Math.random() < 0.02 + (level * 0.005)) {
+                apples.push(new Apple());
+            }
+        }
+
+        // 화면 업데이트
+        function updateDisplay() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('level').textContent = level;
+            let heartsDisplay = '';
+            for (let i = 0; i < lives; i++) {
+                heartsDisplay += '❤️';
+            }
+            document.getElementById('lives').textContent = heartsDisplay || '💔';
+        }
+
+        // 배경 그리기
+        function drawBackground() {
+            // 하늘 그라디언트
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#87CEEB');
+            gradient.addColorStop(1, '#E0F6FF');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 구름
+            drawCloud(100, 50, 60);
+            drawCloud(300, 80, 50);
+            drawCloud(500, 60, 70);
+            drawCloud(600, 100, 55);
+
+            // 땅
+            ctx.fillStyle = '#90EE90';
+            ctx.fillRect(0, canvas.height - 50, canvas.width, 50);
+        }
+
+        // 구름 그리기
+        function drawCloud(x, y, size) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
+            ctx.arc(x + size * 0.4, y, size * 0.4, 0, Math.PI * 2);
+            ctx.arc(x - size * 0.4, y, size * 0.4, 0, Math.PI * 2);
+            ctx.arc(x, y - size * 0.3, size * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 게임 루프
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            // 배경 그리기
+            drawBackground();
+
+            // 바구니 업데이트 및 그리기
+            updateBasket();
+            drawBasket();
+
+            // 사과 생성
+            spawnApple();
+
+            // 사과 업데이트 및 그리기
+            for (let i = apples.length - 1; i >= 0; i--) {
+                const apple = apples[i];
+                apple.update();
+                apple.draw();
+
+                // 바구니와 충돌 체크
+                if (!apple.caught && apple.checkCollision(basket)) {
+                    apple.caught = true;
+                    score++;
+                    
+                    // 레벨업 체크
+                    if (score % 10 === 0) {
+                        level++;
+                    }
+                    
+                    updateDisplay();
+                    apples.splice(i, 1);
+                }
+                // 화면 밖으로 나간 경우
+                else if (apple.isOffScreen() && !apple.caught) {
+                    lives--;
+                    updateDisplay();
+                    apples.splice(i, 1);
+                    
+                    if (lives <= 0) {
+                        gameOver();
+                    }
+                }
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // 게임 오버
+        function gameOver() {
+            gameRunning = false;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalLevel').textContent = level;
+            document.getElementById('gameOver').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -3,879 +3,924 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>자기소개 | PB 지원자</title>
+    <title>테크노바 - 혁신적인 IT 솔루션</title>
     <style>
-        :root {
-            --dark-navy: #0a192f;
-            --navy: #112240;
-            --light-navy: #172a45;
-            --lightest-navy: #233554;
-            --navy-shadow: rgba(2, 12, 27, 0.7);
-            --slate: #8892b0;
-            --light-slate: #a8b2d1;
-            --lightest-slate: #ccd6f6;
-            --white: #e6f1ff;
-            --green: #64ffda;
-            --green-tint: rgba(100, 255, 218, 0.1);
-            --font-sans: 'Inter', 'Segoe UI', 'Malgun Gothic', sans-serif;
-            --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-            --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: var(--font-sans);
-            background-color: var(--dark-navy);
-            color: var(--slate);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            overflow-x: hidden;
+            color: #333;
         }
 
-        /* 스크롤바 커스텀 */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--dark-navy);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--lightest-navy);
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--slate);
-        }
-
-        /* 헤더 네비게이션 */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 100px;
-            background-color: rgba(10, 25, 47, 0.85);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            transition: var(--transition);
-            box-shadow: 0 10px 30px -10px var(--navy-shadow);
-        }
-
-        header.scrolled {
-            height: 70px;
-            box-shadow: 0 10px 30px -10px var(--navy-shadow);
-        }
-
+        /* 네비게이션 */
         nav {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 50px;
-            height: 100%;
-            max-width: 1600px;
-            margin: 0 auto;
+            padding: 0 2rem;
         }
 
-        .logo {
-            font-family: var(--font-mono);
+        nav .logo {
             font-size: 1.5rem;
-            color: var(--green);
-            font-weight: 600;
+            font-weight: bold;
         }
 
-        .nav-links {
+        nav ul {
             display: flex;
             list-style: none;
-            gap: 35px;
-            align-items: center;
+            gap: 2rem;
         }
 
-        .nav-links a {
-            color: var(--lightest-slate);
+        nav a {
+            color: white;
             text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            transition: var(--transition);
-            position: relative;
+            transition: color 0.3s;
         }
 
-        .nav-links a::before {
-            content: attr(data-number);
-            color: var(--green);
-            margin-right: 5px;
-        }
-
-        .nav-links a:hover {
-            color: var(--green);
-            transform: translateY(-3px);
-        }
-
-        /* 메인 컨테이너 */
-        main {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 0 150px;
-        }
-
-        /* 섹션 공통 스타일 */
-        section {
-            min-height: 100vh;
-            padding: 100px 0;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-title {
-            display: flex;
-            align-items: center;
-            position: relative;
-            margin: 10px 0 40px;
-            width: 100%;
-            font-size: clamp(26px, 5vw, 32px);
-            white-space: nowrap;
-            color: var(--lightest-slate);
-            font-weight: 600;
-        }
-
-        .section-title::before {
-            content: attr(data-number);
-            font-family: var(--font-mono);
-            color: var(--green);
-            font-size: clamp(16px, 3vw, 20px);
-            font-weight: 400;
-            margin-right: 10px;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            position: relative;
-            width: 300px;
-            height: 1px;
-            margin-left: 20px;
-            background-color: var(--lightest-navy);
+        nav a:hover {
+            color: #3498db;
         }
 
         /* 히어로 섹션 */
-        #hero {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-            padding: 0;
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
         }
 
-        .hero-label {
-            font-family: var(--font-mono);
-            color: var(--green);
-            font-size: clamp(14px, 3vw, 16px);
-            font-weight: 400;
-            margin-bottom: 20px;
-            animation: fadeUp 0.8s ease 0.1s both;
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
         }
 
-        .hero-title {
-            font-size: clamp(40px, 8vw, 80px);
-            color: var(--lightest-slate);
-            font-weight: 600;
-            line-height: 1.1;
-            margin: 0;
-            animation: fadeUp 0.8s ease 0.2s both;
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
         }
 
-        .hero-subtitle {
-            font-size: clamp(40px, 8vw, 80px);
-            color: var(--slate);
-            font-weight: 600;
-            line-height: 1.1;
-            margin-top: 10px;
-            animation: fadeUp 0.8s ease 0.3s both;
-        }
-
-        .hero-description {
-            margin-top: 25px;
-            max-width: 540px;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            animation: fadeUp 0.8s ease 0.4s both;
-        }
-
-        .hero-cta {
-            margin-top: 50px;
-            animation: fadeUp 0.8s ease 0.5s both;
-        }
-
-        .cta-button {
+        .btn {
             display: inline-block;
-            color: var(--green);
-            background-color: transparent;
-            border: 1px solid var(--green);
-            border-radius: 4px;
-            padding: 1.25rem 1.75rem;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
             text-decoration: none;
-            cursor: pointer;
-            transition: var(--transition);
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
         }
 
-        .cta-button:hover {
-            background-color: var(--green-tint);
-            transform: translate(-4px, -4px);
-            box-shadow: 4px 4px 0 var(--green);
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
 
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* 공통 섹션 스타일 */
+        section {
+            padding: 80px 2rem;
         }
 
-        /* 성장 과정 섹션 */
-        .timeline-container {
-            max-width: 700px;
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .timeline-item {
-            position: relative;
-            padding: 0 0 50px 40px;
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
         }
 
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 2px;
+        /* 회사 소개 */
+        #about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
             height: 100%;
-            background: var(--lightest-navy);
+            object-fit: cover;
+            border-radius: 10px;
         }
 
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: -5px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 0 4px var(--navy);
-        }
-
-        .timeline-content {
-            background: var(--light-navy);
-            padding: 25px;
-            border-radius: 4px;
-            transition: var(--transition);
-            border: 1px solid transparent;
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-5px);
-            border-color: var(--green);
-            box-shadow: 0 10px 30px -15px rgba(100, 255, 218, 0.3);
-        }
-
-        .timeline-content p {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: var(--light-slate);
-        }
-
-        /* 성격 섹션 */
-        .traits-grid {
+        /* 서비스 */
+        .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
         }
 
-        .trait-card {
-            background: var(--light-navy);
-            padding: 35px 30px;
-            border-radius: 4px;
-            transition: var(--transition);
-            border: 1px solid var(--lightest-navy);
-            position: relative;
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
         }
 
-        .trait-card:hover {
+        .service-card:hover {
             transform: translateY(-10px);
-            border-color: var(--green);
-            box-shadow: 0 20px 30px -15px rgba(100, 255, 218, 0.3);
         }
 
-        .trait-card::before {
-            content: '▹';
-            position: absolute;
-            left: 30px;
-            top: 35px;
-            color: var(--green);
+        .service-card.clickable:hover {
+            background: #f0f8ff;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* 팀 섹션 */
+        #team {
+            background: #f8f9fa;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            background: #3498db;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: #666;
+        }
+
+        /* 연락처 */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
             font-size: 1.5rem;
+            color: #3498db;
         }
 
-        .trait-card h3 {
-            color: var(--lightest-slate);
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            padding-left: 25px;
+        /* 게임 모달 */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
         }
 
-        .trait-card p {
-            color: var(--light-slate);
-            font-size: 1rem;
-            line-height: 1.8;
-            padding-left: 25px;
+        .game-modal.active {
+            display: flex;
         }
 
-        /* 지원 동기 섹션 */
-        .motivation-content {
-            max-width: 800px;
-        }
-
-        .motivation-item {
-            background: var(--light-navy);
-            padding: 30px;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            border-left: 3px solid var(--green);
-            transition: var(--transition);
-        }
-
-        .motivation-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 10px 30px -15px rgba(100, 255, 218, 0.3);
-        }
-
-        .motivation-item p {
-            font-size: 1.05rem;
-            line-height: 1.8;
-            color: var(--light-slate);
-        }
-
-        /* 포부 섹션 */
-        .goals-list {
-            max-width: 900px;
-            list-style: none;
-        }
-
-        .goal-item {
-            background: var(--light-navy);
-            padding: 30px 30px 30px 80px;
-            margin-bottom: 20px;
-            border-radius: 4px;
+        .game-content {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 850px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
             position: relative;
-            transition: var(--transition);
-            border: 1px solid var(--lightest-navy);
         }
 
-        .goal-item:hover {
-            transform: translateX(10px);
-            border-color: var(--green);
-            box-shadow: 0 20px 30px -15px rgba(100, 255, 218, 0.3);
-        }
-
-        .goal-number {
+        .close-game {
             position: absolute;
-            left: 30px;
-            top: 50%;
-            transform: translateY(-50%);
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #e74c3c;
+            background: white;
+            border: none;
             width: 40px;
             height: 40px;
-            background: transparent;
-            border: 2px solid var(--green);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: var(--font-mono);
-            color: var(--green);
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        .goal-item h4 {
-            color: var(--lightest-slate);
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .goal-item p {
-            color: var(--light-slate);
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        /* 강조 텍스트 */
-        .highlight {
-            color: var(--green);
-            font-weight: 500;
-        }
-
-        /* 사이드 요소 */
-        .side-element {
-            position: fixed;
-            bottom: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            transition: all 0.3s;
             z-index: 10;
         }
 
-        .side-element::after {
-            content: '';
-            display: block;
-            width: 1px;
-            height: 90px;
-            background-color: var(--light-slate);
+        .close-game:hover {
+            background: #e74c3c;
+            color: white;
+            transform: rotate(90deg);
         }
 
-        .side-element.left {
-            left: 40px;
+        .game-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
         }
 
-        .side-element.right {
-            right: 40px;
-        }
-
-        .social-links {
+        .game-info-bar {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .game-score {
+            color: #e74c3c;
+        }
+
+        .game-lives {
+            color: #e74c3c;
+        }
+
+        .game-level {
+            color: #3498db;
+        }
+
+        #gameCanvas {
+            border: 3px solid #2c3e50;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            cursor: none;
+        }
+
+        .game-controls {
+            text-align: center;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .game-over-screen {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            z-index: 100;
+        }
+
+        .game-over-screen h2 {
+            color: #e74c3c;
+            font-size: 2.5rem;
             margin-bottom: 20px;
         }
 
-        .social-link {
-            color: var(--light-slate);
-            font-size: 1.3rem;
-            transition: var(--transition);
+        .game-over-screen p {
+            font-size: 1.5rem;
+            margin: 10px 0;
+            color: #2c3e50;
         }
 
-        .social-link:hover {
-            color: var(--green);
-            transform: translateY(-3px);
+        .restart-btn, .start-game-btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
         }
 
-        .email-link {
-            writing-mode: vertical-rl;
-            margin-bottom: 20px;
-            color: var(--light-slate);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
-            transition: var(--transition);
+        .restart-btn:hover, .start-game-btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
         }
 
-        .email-link:hover {
-            color: var(--green);
-            transform: translateY(-3px);
+        .start-game-screen {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .start-game-screen h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .start-game-screen ul {
+            text-align: left;
+            margin: 20px auto;
+            max-width: 400px;
+            line-height: 2;
         }
 
         /* 푸터 */
         footer {
-            padding: 40px;
+            background: #2c3e50;
+            color: white;
             text-align: center;
-            color: var(--light-slate);
+            padding: 2rem;
         }
 
-        footer p {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-        }
-
-        footer a {
-            color: var(--green);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* 모바일 반응형 */
-        @media (max-width: 1080px) {
-            main {
-                padding: 0 100px;
-            }
-        }
-
+        /* 반응형 */
         @media (max-width: 768px) {
-            nav {
-                padding: 0 25px;
+            nav ul {
+                gap: 1rem;
             }
 
-            main {
-                padding: 0 25px;
+            .hero h1 {
+                font-size: 2rem;
             }
 
-            .section-title::after {
-                width: 100%;
+            .hero p {
+                font-size: 1rem;
             }
 
-            .side-element {
-                display: none;
-            }
-
-            .nav-links {
-                gap: 20px;
-            }
-
-            .nav-links a {
-                font-size: 0.75rem;
-            }
-
-            .traits-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title,
-            .hero-subtitle {
-                font-size: clamp(30px, 8vw, 40px);
-            }
-
-            .section-title {
-                font-size: 24px;
-            }
-
-            .nav-links {
+            .about-content {
                 flex-direction: column;
-                gap: 10px;
             }
-        }
 
-        /* 로딩 애니메이션 */
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--dark-navy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease;
-        }
-
-        .loader.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .loader-logo {
-            font-family: var(--font-mono);
-            font-size: 3rem;
-            color: var(--green);
-            animation: pulse 1.5s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 0.5;
-                transform: scale(1.05);
+            h2 {
+                font-size: 2rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- 로더 -->
-    <div class="loader" id="loader">
-        <div class="loader-logo">{ PB }</div>
-    </div>
-
-    <!-- 헤더 -->
-    <header id="header">
-        <nav>
-            <div class="logo">{ PB }</div>
-            <ul class="nav-links">
-                <li><a href="#growth" data-number="01.">성장과정</a></li>
-                <li><a href="#personality" data-number="02.">성격</a></li>
-                <li><a href="#motivation" data-number="03.">지원동기</a></li>
-                <li><a href="#goals" data-number="04.">포부</a></li>
+    <!-- 네비게이션 -->
+    <nav>
+        <div class="container">
+            <div class="logo">테크노바</div>
+            <ul>
+                <li><a href="#home">홈</a></li>
+                <li><a href="#about">회사소개</a></li>
+                <li><a href="#services">서비스</a></li>
+                <li><a href="#team">팀</a></li>
+                <li><a href="#contact">연락처</a></li>
             </ul>
-        </nav>
-    </header>
+        </div>
+    </nav>
 
-    <!-- 사이드 요소 -->
-    <div class="side-element left">
-        <div class="social-links">
-            <a href="mailto:example@email.com" class="social-link" title="Email">📧</a>
-            <a href="#" class="social-link" title="LinkedIn">💼</a>
-            <a href="#" class="social-link" title="GitHub">💻</a>
+    <!-- 히어로 섹션 -->
+    <section id="home" class="hero">
+        <h1>혁신적인 IT 솔루션</h1>
+        <p>당신의 비즈니스를 위한 최고의 기술 파트너</p>
+        <a href="#contact" class="btn">문의하기</a>
+    </section>
+
+    <!-- 회사 소개 -->
+    <section id="about">
+        <div class="container">
+            <h2>회사 소개</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>테크노바는 2020년 설립된 IT 솔루션 전문 기업입니다. 우리는 최신 기술과 창의적인 아이디어로 고객의 비즈니스 성장을 돕습니다.</p>
+                    <p>클라우드, AI, 빅데이터 등 다양한 분야에서 전문성을 갖추고 있으며, 고객 맞춤형 솔루션을 제공합니다.</p>
+                    <p>우리의 목표는 기술을 통해 더 나은 세상을 만드는 것입니다.</p>
+                </div>
+                <div class="about-image">
+                    <img src="http://t2.gstatic.com/images?q=tbn:ANd9GcQjDb8LiVdtmaYwVciGSNl8WD4ua9kCJ4ilBTa1sEdVNeUGdE_n3idw-fETVP9KQg" alt="회사 이미지">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 -->
+    <section id="services">
+        <div class="container">
+            <h2>서비스</h2>
+            <div class="services-grid">
+                <div class="service-card clickable" id="webDevCard" onclick="openGame()">
+                    <div class="service-icon">💻</div>
+                    <h3>웹 개발</h3>
+                    <p>반응형 웹사이트와 웹 애플리케이션 개발 서비스를 제공합니다.</p>
+                    <p style="color: #3498db; font-size: 0.9rem; margin-top: 10px;">🎮 클릭해서 데모 게임을 플레이해보세요!</p>
+                </div>
+                <div class="service-card clickable" onclick="openAppleGame()">
+                    <div class="service-icon">📱</div>
+                    <h3>모바일 앱</h3>
+                    <p>iOS와 Android 네이티브 및 크로스 플랫폼 앱을 개발합니다.</p>
+                    <p style="color: #3498db; font-size: 0.9rem; margin-top: 10px;">🍎 클릭해서 사과 게임을 플레이해보세요!</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>클라우드</h3>
+                    <p>클라우드 인프라 구축 및 마이그레이션 서비스를 제공합니다.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI 솔루션</h3>
+                    <p>머신러닝과 인공지능 기반의 맞춤형 솔루션을 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 팀 -->
+    <section id="team">
+        <div class="container">
+            <h2>우리 팀</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo">👨</div>
+                    <h3>김철수</h3>
+                    <p>대표이사</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👩</div>
+                    <h3>이영희</h3>
+                    <p>기술이사</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👨</div>
+                    <h3>박민수</h3>
+                    <p>개발팀장</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👩</div>
+                    <h3>최지은</h3>
+                    <p>디자인팀장</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact">
+        <div class="container">
+            <h2>연락처</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>주소</strong><br>
+                            서울특별시 강남구 테헤란로 123
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong>전화</strong><br>
+                            02-1234-5678
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div>
+                            <strong>이메일</strong><br>
+                            contact@technova.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕐</span>
+                        <div>
+                            <strong>영업시간</strong><br>
+                            평일 09:00 - 18:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 사과 합 10 게임 모달 -->
+    <div class="game-modal" id="appleGameModal">
+        <div class="game-content" style="max-width: 98%; max-height: 95vh; padding: 10px;">
+            <button class="close-game" onclick="closeAppleGame()">×</button>
+            <iframe id="appleGameFrame" src="" style="width: 100%; height: 85vh; border: none; border-radius: 10px;"></iframe>
         </div>
     </div>
 
-    <div class="side-element right">
-        <a href="mailto:example@email.com" class="email-link">example@email.com</a>
+    <!-- 게임 모달 -->
+    <div class="game-modal" id="gameModal">
+        <div class="game-content">
+            <button class="close-game" onclick="closeGame()">×</button>
+            
+            <div id="startScreen" class="start-game-screen">
+                <h2 class="game-title">🍎 사과 받기 게임</h2>
+                <ul>
+                    <li>🍎 떨어지는 사과를 바구니로 받으세요!</li>
+                    <li>🖱️ 마우스를 움직여 바구니를 조작합니다</li>
+                    <li>❤️ 생명은 3개! 사과를 놓치면 생명이 줄어듭니다</li>
+                    <li>⭐ 10점마다 레벨이 올라가고 속도가 빨라집니다</li>
+                    <li>🎯 최고 점수에 도전하세요!</li>
+                </ul>
+                <button class="start-game-btn" onclick="startAppleGame()">게임 시작</button>
+            </div>
+
+            <div id="gameArea" style="display: none;">
+                <h2 class="game-title">🍎 사과 받기 게임</h2>
+                <div class="game-info-bar">
+                    <div class="game-score">점수: <span id="score">0</span></div>
+                    <div class="game-level">레벨: <span id="level">1</span></div>
+                    <div class="game-lives">생명: <span id="lives">❤️❤️❤️</span></div>
+                </div>
+                
+                <canvas id="gameCanvas" width="700" height="500"></canvas>
+                
+                <div class="game-controls">
+                    <p>🖱️ 마우스를 움직여 바구니를 조작하세요</p>
+                </div>
+            </div>
+
+            <div class="game-over-screen" id="gameOver">
+                <h2>게임 오버! 😢</h2>
+                <p>최종 점수: <span id="finalScore">0</span></p>
+                <p>최종 레벨: <span id="finalLevel">1</span></p>
+                <button class="restart-btn" onclick="restartAppleGame()">다시 시작</button>
+            </div>
+        </div>
     </div>
-
-    <!-- 메인 컨텐츠 -->
-    <main>
-        <!-- 히어로 섹션 -->
-        <section id="hero">
-            <p class="hero-label">안녕하세요,</p>
-            <h1 class="hero-title">Private Banker를</h1>
-            <h2 class="hero-subtitle">꿈꾸는 지원자입니다.</h2>
-            <p class="hero-description">
-                경영학을 전공하며 금융시장의 원리를 배우고, 고객의 자산을 효율적으로 관리하는 일에 매력을 느꼈습니다. 
-                고객의 신뢰를 얻고 장기적인 관계를 구축하는 전문 PB로 성장하고자 합니다.
-            </p>
-            <div class="hero-cta">
-                <a href="#growth" class="cta-button">자기소개 보기</a>
-            </div>
-        </section>
-
-        <!-- 01. 성장 과정 -->
-        <section id="growth">
-            <h2 class="section-title" data-number="01.">성장 과정</h2>
-            <div class="timeline-container">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <p>
-                            저는 어려서부터 <span class="highlight">경제와 사람에 대한 관심</span>이 많았습니다. 
-                            아버지께서 운영하시던 작은 사업을 도우며 자연스럽게 경영과 금융의 흐름에 눈을 뜨게 되었고, 
-                            <span class="highlight">경영학을 전공</span>하면서 시장 분석, 재무관리, 마케팅 등 
-                            다양한 분야를 폭넓게 공부했습니다.
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <p>
-                            특히 <span class="highlight">'재무관리'와 '투자론'</span> 수업을 통해 
-                            금융시장의 원리를 배우며 고객의 자산을 효율적으로 관리하고 성장시키는 일에 
-                            매력을 느꼈습니다.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 02. 성격의 장단점 -->
-        <section id="personality">
-            <h2 class="section-title" data-number="02.">성격의 장단점</h2>
-            <div class="traits-grid">
-                <div class="trait-card">
-                    <h3>장점</h3>
-                    <p>
-                        저는 <span class="highlight">꼼꼼하고 책임감이 강한 성격</span>으로, 
-                        맡은 일은 끝까지 완수하려는 자세를 가지고 있습니다. 
-                        대학 시절 팀 프로젝트에서 재무분석 파트를 담당했을 때, 
-                        세부 항목까지 철저히 검토해 팀의 정확한 결과물 도출에 기여했습니다.
-                    </p>
-                </div>
-                <div class="trait-card">
-                    <h3>극복 노력</h3>
-                    <p>
-                        다만 완벽을 추구하는 성향 때문에 가끔 의사결정이 늦어지는 단점이 있어, 
-                        최근에는 <span class="highlight">'기한 내 최선의 선택'</span>에 초점을 맞추며 
-                        균형을 잡기 위해 노력하고 있습니다.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 03. 지원 동기 -->
-        <section id="motivation">
-            <h2 class="section-title" data-number="03.">지원 동기</h2>
-            <div class="motivation-content">
-                <div class="motivation-item">
-                    <p>
-                        PB 직무는 단순히 금융상품을 판매하는 일을 넘어, 
-                        고객의 인생 전반을 함께 설계하는 
-                        <span class="highlight">'종합 자산관리 전문가'</span>라고 생각합니다.
-                    </p>
-                </div>
-                <div class="motivation-item">
-                    <p>
-                        저는 대학에서 배운 <span class="highlight">경영학 지식</span>과 더불어, 
-                        여러 금융권 인턴 경험을 통해 고객의 니즈를 분석하고 
-                        <span class="highlight">맞춤형 솔루션을 제시하는 역량</span>을 길렀습니다.
-                    </p>
-                </div>
-                <div class="motivation-item">
-                    <p>
-                        이러한 경험을 바탕으로 고객의 신뢰를 얻고 
-                        <span class="highlight">장기적인 관계를 구축하는 PB</span>로 성장하고자 합니다.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 04. 입사 후 포부 -->
-        <section id="goals">
-            <h2 class="section-title" data-number="04.">입사 후 포부</h2>
-            <ul class="goals-list">
-                <li class="goal-item">
-                    <div class="goal-number">1</div>
-                    <h4>전문 지식 습득</h4>
-                    <p>
-                        금융상품, 세무, 부동산 등 PB 업무에 필요한 전문 지식을 꾸준히 학습하며 
-                        <span class="highlight">기본기를 다지겠습니다</span>.
-                    </p>
-                </li>
-                <li class="goal-item">
-                    <div class="goal-number">2</div>
-                    <h4>맞춤형 포트폴리오 제안</h4>
-                    <p>
-                        고객의 성향과 목표를 종합적으로 파악하여 
-                        <span class="highlight">최적의 자산 포트폴리오를 제안하는 전문가</span>로 성장하겠습니다.
-                    </p>
-                </li>
-                <li class="goal-item">
-                    <div class="goal-number">3</div>
-                    <h4>신뢰받는 금융 파트너</h4>
-                    <p>
-                        회사의 신뢰받는 PB로서 
-                        <span class="highlight">고객의 행복한 미래를 함께 설계하는 금융 파트너</span>가 되겠습니다.
-                    </p>
-                </li>
-            </ul>
-        </section>
-    </main>
 
     <!-- 푸터 -->
     <footer>
-        <p>Designed & Built by PB Applicant</p>
-        <p>Inspired by <a href="https://brittanychiang.com" target="_blank">Brittany Chiang</a></p>
+        <p>&copy; 2025 테크노바. All rights reserved.</p>
     </footer>
 
     <script>
-        // 로더 제거
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 1000);
-        });
-
-        // 헤더 스크롤 효과
-        let lastScroll = 0;
-        const header = document.getElementById('header');
-
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 100) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-            
-            lastScroll = currentScroll;
-        });
-
-        // 섹션 스크롤 애니메이션
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
-        });
-
         // 부드러운 스크롤
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    const headerOffset = 100;
-                    const elementPosition = target.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
                     });
                 }
             });
         });
 
-        // 키보드 네비게이션 (j, k 키)
-        document.addEventListener('keydown', (e) => {
-            const sections = ['hero', 'growth', 'personality', 'motivation', 'goals'];
-            const currentSection = sections.find(id => {
-                const element = document.getElementById(id);
-                const rect = element.getBoundingClientRect();
-                return rect.top <= 200 && rect.bottom >= 200;
-            });
+        // 게임 관련 변수
+        let canvas, ctx;
+        let gameRunning = false;
+        let score = 0;
+        let lives = 3;
+        let level = 1;
+        let apples = [];
+        let basket = {
+            x: 0,
+            y: 0,
+            width: 100,
+            height: 60,
+            speed: 10
+        };
+        let mouseX = 0;
+
+        // 사과 합 10 게임 모달 열기
+        function openAppleGame() {
+            const modal = document.getElementById('appleGameModal');
+            const iframe = document.getElementById('appleGameFrame');
+            iframe.src = 'apple_game.html';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 사과 합 10 게임 모달 닫기
+        function closeAppleGame() {
+            const modal = document.getElementById('appleGameModal');
+            const iframe = document.getElementById('appleGameFrame');
+            modal.classList.remove('active');
+            iframe.src = ''; // 게임 리셋
+            document.body.style.overflow = 'auto';
+        }
+
+        // 게임 모달 열기
+        function openGame() {
+            document.getElementById('gameModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
             
-            const currentIndex = sections.indexOf(currentSection);
-            
-            if (e.key === 'j' && currentIndex < sections.length - 1) {
-                // 다음 섹션으로
-                document.getElementById(sections[currentIndex + 1]).scrollIntoView({ 
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            } else if (e.key === 'k' && currentIndex > 0) {
-                // 이전 섹션으로
-                document.getElementById(sections[currentIndex - 1]).scrollIntoView({ 
-                    behavior: 'smooth',
-                    block: 'start'
+            // 캔버스 초기화
+            canvas = document.getElementById('gameCanvas');
+            ctx = canvas.getContext('2d');
+            basket.x = canvas.width / 2 - 50;
+            basket.y = canvas.height - 80;
+            mouseX = canvas.width / 2;
+        }
+
+        // 게임 모달 닫기
+        function closeGame() {
+            document.getElementById('gameModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            gameRunning = false;
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('gameArea').style.display = 'none';
+            document.getElementById('gameOver').style.display = 'none';
+        }
+
+        // 마우스 이벤트
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameCanvas = document.getElementById('gameCanvas');
+            if (gameCanvas) {
+                gameCanvas.addEventListener('mousemove', (e) => {
+                    const rect = gameCanvas.getBoundingClientRect();
+                    mouseX = e.clientX - rect.left;
                 });
             }
         });
 
-        // 커서 효과
-        let mouseX = 0;
-        let mouseY = 0;
-        let cursorX = 0;
-        let cursorY = 0;
+        // 게임 시작
+        function startAppleGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'block';
+            gameRunning = true;
+            score = 0;
+            lives = 3;
+            level = 1;
+            apples = [];
+            updateDisplay();
+            gameLoop();
+        }
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
+        // 게임 재시작
+        function restartAppleGame() {
+            document.getElementById('gameOver').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('gameArea').style.display = 'none';
+        }
 
-        // 콘솔 메시지
-        console.log('%c Welcome to my profile! ', 
-            'background: #64ffda; color: #0a192f; font-size: 16px; padding: 10px 20px; font-weight: bold;');
-        console.log('%c Made with 💙 by PB Applicant', 
-            'color: #64ffda; font-size: 12px;');
-        console.log('%c Keyboard shortcuts: j (next) / k (previous)', 
-            'color: #8892b0; font-size: 12px;');
+        // 사과 클래스
+        class Apple {
+            constructor() {
+                this.x = Math.random() * (canvas.width - 40) + 20;
+                this.y = -30;
+                this.radius = 20;
+                this.speed = 2 + (level * 0.5);
+                this.caught = false;
+            }
+
+            draw() {
+                // 사과 그리기
+                ctx.fillStyle = '#e74c3c';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 사과 하이라이트
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x - 5, this.y - 5, 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 사과 꼭지
+                ctx.strokeStyle = '#8b4513';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y - this.radius);
+                ctx.lineTo(this.x + 3, this.y - this.radius - 8);
+                ctx.stroke();
+
+                // 잎사귀
+                ctx.fillStyle = '#27ae60';
+                ctx.beginPath();
+                ctx.ellipse(this.x + 5, this.y - this.radius - 5, 8, 5, Math.PI / 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            update() {
+                this.y += this.speed;
+            }
+
+            isOffScreen() {
+                return this.y > canvas.height + this.radius;
+            }
+
+            checkCollision(basket) {
+                return (
+                    this.x > basket.x &&
+                    this.x < basket.x + basket.width &&
+                    this.y + this.radius > basket.y &&
+                    this.y < basket.y + basket.height
+                );
+            }
+        }
+
+        // 바구니 그리기
+        function drawBasket() {
+            // 바구니 몸체
+            ctx.fillStyle = '#8b4513';
+            ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+
+            // 바구니 테두리
+            ctx.strokeStyle = '#654321';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(basket.x, basket.y, basket.width, basket.height);
+
+            // 바구니 격자 무늬
+            ctx.strokeStyle = '#654321';
+            ctx.lineWidth = 2;
+            for (let i = 1; i < 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(basket.x + (basket.width / 5) * i, basket.y);
+                ctx.lineTo(basket.x + (basket.width / 5) * i, basket.y + basket.height);
+                ctx.stroke();
+            }
+
+            // 바구니 손잡이
+            ctx.strokeStyle = '#8b4513';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(basket.x + basket.width / 2, basket.y - 10, 20, Math.PI, 0);
+            ctx.stroke();
+        }
+
+        // 바구니 업데이트
+        function updateBasket() {
+            basket.x = mouseX - basket.width / 2;
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > canvas.width) basket.x = canvas.width - basket.width;
+        }
+
+        // 사과 생성
+        function spawnApple() {
+            if (Math.random() < 0.02 + (level * 0.005)) {
+                apples.push(new Apple());
+            }
+        }
+
+        // 화면 업데이트
+        function updateDisplay() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('level').textContent = level;
+            let heartsDisplay = '';
+            for (let i = 0; i < lives; i++) {
+                heartsDisplay += '❤️';
+            }
+            document.getElementById('lives').textContent = heartsDisplay || '💔';
+        }
+
+        // 배경 그리기
+        function drawBackground() {
+            // 하늘 그라디언트
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#87CEEB');
+            gradient.addColorStop(1, '#E0F6FF');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 구름
+            drawCloud(100, 50, 60);
+            drawCloud(300, 80, 50);
+            drawCloud(500, 60, 70);
+            drawCloud(600, 100, 55);
+
+            // 땅
+            ctx.fillStyle = '#90EE90';
+            ctx.fillRect(0, canvas.height - 50, canvas.width, 50);
+        }
+
+        // 구름 그리기
+        function drawCloud(x, y, size) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
+            ctx.arc(x + size * 0.4, y, size * 0.4, 0, Math.PI * 2);
+            ctx.arc(x - size * 0.4, y, size * 0.4, 0, Math.PI * 2);
+            ctx.arc(x, y - size * 0.3, size * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 게임 루프
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            // 배경 그리기
+            drawBackground();
+
+            // 바구니 업데이트 및 그리기
+            updateBasket();
+            drawBasket();
+
+            // 사과 생성
+            spawnApple();
+
+            // 사과 업데이트 및 그리기
+            for (let i = apples.length - 1; i >= 0; i--) {
+                const apple = apples[i];
+                apple.update();
+                apple.draw();
+
+                // 바구니와 충돌 체크
+                if (!apple.caught && apple.checkCollision(basket)) {
+                    apple.caught = true;
+                    score++;
+                    
+                    // 레벨업 체크
+                    if (score % 10 === 0) {
+                        level++;
+                    }
+                    
+                    updateDisplay();
+                    apples.splice(i, 1);
+                }
+                // 화면 밖으로 나간 경우
+                else if (apple.isOffScreen() && !apple.caught) {
+                    lives--;
+                    updateDisplay();
+                    apples.splice(i, 1);
+                    
+                    if (lives <= 0) {
+                        gameOver();
+                    }
+                }
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // 게임 오버
+        function gameOver() {
+            gameRunning = false;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalLevel').textContent = level;
+            document.getElementById('gameOver').style.display = 'block';
+        }
     </script>
 </body>
 </html>
